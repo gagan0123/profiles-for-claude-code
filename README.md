@@ -2,6 +2,12 @@
 
 Two or more Claude Code accounts on one machine, sharing sessions.
 
+This is an independent, community project. It is not built, endorsed or
+supported by Anthropic, and it is not affiliated with Anthropic in any way.
+"Claude" and "Claude Code" are Anthropic's names, used here only to say what
+the script works with. See the [policy note](#policy-note) for what the
+setup is and is not for.
+
 Run a work account and a personal account side by side on the same machine,
 both logged in at once, sharing session transcripts, prompt history,
 checkpoints, skills and plugins. The same script scales past two: if you work
@@ -71,7 +77,12 @@ claude-personal                      # browser login, second account
 
 ### Several clients
 
-More than two accounts works the same way. Name every profile explicitly;
+More than two accounts works the same way, as long as every account is your
+own: a seat the client's organization issued to you, under your own login.
+A client handing you the login to their account is not that. Anthropic's
+Consumer Terms say "You may not share your Account login information,
+Anthropic API key, or Account credentials with anyone else", so do not set
+a profile up on a login someone else lent you. Name every profile explicitly;
 the first name keeps your current login, every other one gets its own
 browser login:
 
@@ -282,7 +293,10 @@ asks for confirmation (`--yes` without a terminal). The line looks like:
 - **Context**, **5h** and **7d** go green, then yellow from 70% used, then
   red with a `!` from 90%, so all three warn the same way before a limit
   hits. Cost is always shown; the docs say it is estimated at list price,
-  so on a subscription it is a measure of usage, not a bill.
+  so on a subscription it is a measure of usage, not a bill. The quota
+  figures are there so a limit does not catch you mid-task. They are not a
+  cue to carry the session over to another account when one runs low; see
+  the [policy note](#policy-note).
 - **Session name**, when there is room.
 
 On a narrow terminal it drops things, least useful first: session name,
@@ -547,6 +561,19 @@ resumable under the personal account, and resuming one sends that content to
 Anthropic under the personal account's terms and retention rather than your
 employer's. If the work account is a Team or Enterprise seat with a
 compliance posture attached, that is a real problem and not a theoretical one.
+
+The two sets of terms differ on exactly this point. Anthropic's Commercial
+Terms, which cover Team, Enterprise and API use, say "Customer Content is
+Customer's Confidential Information" and "Anthropic may not train models on
+Customer Content from Services". The Consumer Terms, which cover Free, Pro,
+Max and Ultra, allow use of your materials for "training our models, unless you
+opt out of training through your account settings". So before choosing
+`full` with a work seat on one side and a personal plan on the other, check
+that your employer or client allows their conversations to leave their
+account. If you do not know, use `safe`.
+
+Cross-account resume is also not a way to keep going when one account
+reaches its usage limit; see the [policy note](#policy-note).
 
 `safe` costs you cross-account resume, which is probably the main thing you
 wanted. It keeps the ergonomics. Pick deliberately.
@@ -1010,6 +1037,37 @@ Separating work and personal contexts, billing and credentials this way is a
 normal and legitimate use. Rotating between accounts to get around usage
 limits is not, and Anthropic treats the two differently. This setup is for the
 former.
+
+Concretely:
+
+- **Usage limits.** Claude Code's legal page says "Advertised usage limits
+  for Pro, Max, and Ultra plans assume ordinary, individual usage of Claude
+  Code and the Agent SDK." Resuming a session under a second account because
+  the first one hit its limit is not that, however easy shared transcripts
+  make it. The script never switches accounts for you, and `verify` fails
+  when two profiles are logged in as the same account, but it cannot tell a
+  work and a personal account from two subscriptions bought to double a
+  quota. That part is on you.
+- **Whose accounts.** Every profile must be an account of your own. The
+  Consumer Terms say "You may not share your Account login information,
+  Anthropic API key, or Account credentials with anyone else" and "You also
+  may not make your Account available to anyone else."
+- **Whose data.** With `--share full`, a conversation started under one
+  account can be continued under another, which moves its content between
+  two sets of terms. Read
+  [Choose your sharing mode](#choose-your-sharing-mode-before-you-run-this)
+  before sharing transcripts between a work seat and a personal plan.
+- **Not an Anthropic project.** Nothing here is built, endorsed or supported
+  by Anthropic. The script does not modify the Claude Code binary, does not
+  call Anthropic's API, and signs nobody in: every login goes through
+  Claude Code's own flow.
+
+The terms change. These quotes were read on 2026-12-10 from the
+[Consumer Terms](https://www.anthropic.com/legal/consumer-terms), the
+[Commercial Terms](https://www.anthropic.com/legal/commercial-terms), the
+[Usage Policy](https://www.anthropic.com/legal/aup) and Claude Code's
+[Legal and compliance](https://code.claude.com/docs/en/legal-and-compliance)
+page. Read them yourself; this note is not legal advice.
 
 ---
 

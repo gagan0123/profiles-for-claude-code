@@ -81,11 +81,35 @@ the easy setup (`work`, `personal`) fits, or whether they want their own
 list — for example, one profile per client. If they want a custom list,
 collect the names and say back which one keeps the current login: it is
 always the first name, and it is whichever account they are logged into
-right now. Then ask them to pick `full` or `safe` and summarise the
-trade-off from the README's "Choose your sharing mode" section in two
-sentences. `full` shares transcripts and gives cross-account `--resume`;
-`safe` keeps transcripts per-account for confidentiality reasons. Do not
-pick either for them.
+right now. For every name on the list, the account must be the user's own:
+a seat issued to them, under their own login. If they say a client or
+colleague lent them a login, stop and point them at the README's "Policy
+note"; do not set a profile up for it.
+
+Before the sharing mode, ask which plan each account is on: **is any of
+them a Team or Enterprise seat, or otherwise paid for by an employer or a
+client?** Ask it as a question; do not infer it from the profile names. If
+the user does not know, `claude auth status --json` in their current
+session prints `subscriptionType` and `orgName` for the account they are
+logged into now, and they can read the other account's plan on claude.ai.
+
+Then ask them to pick `full` or `safe` and summarise the trade-off from the
+README's "Choose your sharing mode" section in two sentences. `full` shares
+transcripts and gives cross-account `--resume`; `safe` keeps transcripts
+per-account for confidentiality reasons. Do not pick either for them.
+
+If any account is a Team or Enterprise seat, or belongs to an employer or
+client, and another is a personal plan, say this before they choose, in
+plain words: with `full`, a conversation started under the work seat can be
+resumed under the personal account, which sends that organization's content
+to Anthropic under the personal plan's terms instead of the organization's.
+The README quotes both sets of terms on this. Ask whether their employer or
+client allows that. If the answer is no or "I don't know", recommend `safe`
+and say why; it is still their decision, so take `full` only on an explicit
+answer that names it. Do not treat silence, or "whatever is default", as
+that answer. Whatever they choose, add that resuming a session under
+another account because the first one reached its usage limit is not what
+this setup is for.
 
 Then ask, once, whether their user-level `CLAUDE.md` should be **the same
 file across every profile** or **free to differ** per profile. If

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# End-to-end test of claude-profiles.sh against a throwaway fake HOME.
+# End-to-end test of Profiles for Claude Code (claude-profiles.sh) against a throwaway fake HOME.
 # Never touches the real ~/.claude. Runs on Linux and macOS (bash 3.2+).
 #
 #   tests/e2e.sh                      # tests ../claude-profiles.sh

@@ -1,4 +1,4 @@
-# claude-profiles
+# Profiles for Claude Code
 
 Two or more Claude Code accounts on one machine, sharing sessions.
 
@@ -13,6 +13,11 @@ both logged in at once, sharing session transcripts, prompt history,
 checkpoints, skills and plugins. The same script scales past two: if you work
 for several clients under a separate Claude account each, set up one named
 profile per client and all of them share that history together.
+
+The project is called Profiles for Claude Code. The script keeps its file
+name, `claude-profiles.sh`, and so do the files it leaves on a machine
+(`~/.claude-profiles.sh`, `~/.claude-shared/.claude-profiles.conf`), so an
+existing setup keeps working unchanged.
 
 Contents of this bundle:
 
@@ -47,7 +52,7 @@ credentials, and you should read it before you run it, not pipe it straight
 into `bash` from a URL.
 
 Releases are tagged `vX.Y.Z` on GitHub
-(<https://github.com/gagan0123/claude-profiles/releases>). `verify` records
+(<https://github.com/gagan0123/profiles-for-claude-code/releases>). `verify` records
 which version of the script produced the setup and warns when the installed
 Claude Code version has moved on since the last `apply`.
 
@@ -270,7 +275,7 @@ It needs [`jq`](https://jqlang.org), both for that edit and at run time, and
 asks for confirmation (`--yes` without a terminal). The line looks like:
 
 ```
-[Opus · high] 👤 work 📡 | 📁 claude-profiles | 🌿 main #42 | ███████▎░░ 73% | $12.35 | 5h 62% left ↻ 1h6m | 7d 60% left ↻ 3d11h | session name
+[Opus · high] 👤 work 📡 | 📁 profiles-for-claude-code | 🌿 main #42 | ███████▎░░ 73% | $12.35 | 5h 62% left ↻ 1h6m | 7d 60% left ↻ 3d11h | session name
 ```
 
 - **Profile**, from `CLAUDE_CONFIG_DIR` (`~/.claude-work` shows `work`,

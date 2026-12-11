@@ -1,6 +1,9 @@
 # AGENTS.md
 
-Guidance for any agent (or person) changing this repository. It is short on
+Guidance for any agent (or person) changing this repository, Profiles for
+Claude Code. The project name is that; `claude-profiles.sh` and the
+`claude-profiles` strings in installed paths and rc markers are file names
+that existing setups depend on, so do not rename them. It is short on
 purpose; the safety model in `README.md` is the actual specification.
 
 Two different audiences use this repo, and they need different files:

@@ -1,8 +1,8 @@
 # Instructions for Claude Code
 
 Paste the block below into Claude Code on the machine being set up, from the
-directory containing this bundle. Everything after the line is addressed to
-Claude, not to you.
+directory containing this bundle (Profiles for Claude Code). Everything after
+the line is addressed to Claude, not to you.
 
 ---
 

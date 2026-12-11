@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# claude-profiles status line for Claude Code. Optional: nothing installs it
+# Profiles for Claude Code: the status line. Optional: nothing installs it
 # unless you run `./claude-profiles.sh statusline`. See README.md, "Status
 # line".
 #

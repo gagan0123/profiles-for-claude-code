@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# claude-profiles.sh
+# claude-profiles.sh, the setup script of Profiles for Claude Code
 #
 # Sets up any number of isolated Claude Code profiles (e.g. work + personal)
 # on one machine that SHARE session transcripts, prompt history, checkpoints,
@@ -3943,7 +3943,7 @@ do_statusline() {
 
 banner() {
   say ""
-  say "claude-profiles v${VERSION}   os=${OS}  share=${SHARE_MODE}"
+  say "Profiles for Claude Code v${VERSION}   os=${OS}  share=${SHARE_MODE}"
   [ "$CONF_LOADED" -eq 1 ] && say "  (profiles/mode/source remembered from ${CONF_FILE}; flags override)"
   if [ -n "$CONF_FINALIZED" ] && [ ! -d "$SOURCE" ]; then
     say "  source (removed by finalize on ${CONF_FINALIZED}) : ${SOURCE}"

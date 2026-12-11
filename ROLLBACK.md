@@ -1,4 +1,4 @@
-# Rollback
+# Rollback (Profiles for Claude Code)
 
 Three levels. Use the mildest one that fixes your problem.
 
